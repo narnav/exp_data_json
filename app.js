@@ -1,0 +1,20 @@
+const express = require('express')
+const cors = require('cors')
+
+const app = express()
+
+// Enable CORS for all routes
+app.use(cors())
+
+const myLogger = function (req, res, next) {
+  console.log('LOGGED')
+  next()
+}
+
+app.use(myLogger)
+myData=['maya','itay']
+app.get('/', (req, res) => {
+  res.send(myData)
+})
+
+app.listen(3000)
